@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информационно-справочная система оптового склада</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Информационно-справочная система оптового склада</h1>
+            <div class="user-info">
+                <span id="user-info"></span>
+                <button class="btn btn-danger" onclick="logout()">Выход</button>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" onclick="showSection('products')">Товары</button>
+            <button class="tab-button" onclick="showSection('suppliers')">Поставщики</button>
+            <button class="tab-button" onclick="showSection('clients')">Клиенты</button>
+            <button class="tab-button" onclick="showSection('operations')">Операции</button>
+            <button class="tab-button" id="users-tab" onclick="showSection('users')" style="display: none;">Пользователи</button>
+        </nav>
+
+        <section id="products" class="content-section active">
+            <div class="section-header">
+                <h2>Товары</h2>
+                <button class="btn btn-primary" onclick="openProductModal()">Добавить товар</button>
+            </div>
+            <div id="products-table-container" class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Описание</th>
+                            <th>Цена</th>
+                            <th>Количество</th>
+                            <th>Ед. изм.</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <tr><td colspan="7">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="suppliers" class="content-section">
+            <div class="section-header">
+                <h2>Поставщики</h2>
+                <button class="btn btn-primary" onclick="openSupplierModal()">Добавить поставщика</button>
+            </div>
+            <div id="suppliers-table-container" class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Контактное лицо</th>
+                            <th>Телефон</th>
+                            <th>Email</th>
+                            <th>Адрес</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="suppliers-tbody">
+                        <tr><td colspan="7">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="clients" class="content-section">
+            <div class="section-header">
+                <h2>Клиенты</h2>
+                <button class="btn btn-primary" onclick="openClientModal()">Добавить клиента</button>
+            </div>
+            <div id="clients-table-container" class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Контактное лицо</th>
+                            <th>Телефон</th>
+                            <th>Email</th>
+                            <th>Адрес</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clients-tbody">
+                        <tr><td colspan="7">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="operations" class="content-section">
+            <div class="section-header">
+                <h2>Складские операции</h2>
+                <button class="btn btn-primary" onclick="openOperationModal()">Добавить операцию</button>
+            </div>
+            <div id="operations-table-container" class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Тип</th>
+                            <th>Товар</th>
+                            <th>Количество</th>
+                            <th>Дата</th>
+                            <th>Поставщик/Клиент</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="operations-tbody">
+                        <tr><td colspan="7">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="users" class="content-section">
+            <div class="section-header">
+                <h2>Управление пользователями</h2>
+                <button class="btn btn-primary" onclick="openUserModal()">Добавить пользователя</button>
+            </div>
+            <div id="users-table-container" class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Логин</th>
+                            <th>Пароль</th>
+                            <th>Роль</th>
+                            <th>ФИО</th>
+                            <th>Email</th>
+                            <th>Телефон</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-tbody">
+                        <tr><td colspan="8">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
